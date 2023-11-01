@@ -1,0 +1,1 @@
+This page will guide you on how you can add a new partitioning policy.
