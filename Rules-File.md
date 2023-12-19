@@ -10,10 +10,10 @@ The rules file, besides the firmware itself, is one of the main drivers of EC. T
     1. `name`: Identifier for the clique
     2. `policy`: Compartmentalization policy for the clique. Policy for the clique.
     3. `dir`: Direcotry for which the clique is effective for. 
-    4. `pins`: Pins are a very strong compartmentalization concept. Pinned compartments are not affected by compartmentalization policies. All of the objects (functions and variables) in a pin are put in a separate compartment. Pins can effectively guide the compartmentalization process to achieve hand-picked compartments. The pins node may contain different key-values, where the key is the name of the pin and the value of the pin are the files you would want to place in that pinned compartment. The following line shows an example of pins.
-`"pins" : {
-                              "pinned:memp_memory_UDP_PCB_base":["./Middlewares/Third_Party/LwIP/src/core/udp.c"],
-                              "pinned:memp_memory_PBUF_base":["Middlewares/Third_Party/LwIP/src/core/pbuf.c"],
-                              "pinned:memp_memory_RX_POOL_base":["LwIP_HTTP_Server_Raw/Src/ethernetif.c"],
-                              "pinned:memp_memory_TCP_SEG_base":["Middlewares/Third_Party/LwIP/src/core/tcp.c", "Middlewares/Third_Party/LwIP/src/core/tcp_out.c"],`
+    4. `pins`: Pins are a very strong compartmentalization concept. Pinned compartments are not affected by compartmentalization policies. All of the objects (functions and variables) in a pin are put in a separate compartment. Pins can effectively guide the compartmentalization process to achieve hand-picked compartments. The pins node may contain different key-values, where the key is the name of the pin and the value of the pin are the files you would want to place in that pinned compartment. YOu can have a list of files for a pin. The following line shows an example of pins.
 
+```    
+    "pins" : {
+        "pinned:memp_memory_UDP_PCB_base":["./Middlewares/Third_Party/LwIP/src/core/udp.c"],
+        "pinned:memp_memory_TCP_SEG_base":["Middlewares/Third_Party/LwIP/src/core/tcp.c", "Middlewares/Third_Party/LwIP/src/core/tcp_out.c"]
+```
